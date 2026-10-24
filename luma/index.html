@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Estudio LUMA vs Powerwall — Casa Lajas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f0f1a;color:#e0e0e0;font-family:-apple-system,system-ui,sans-serif;min-height:100vh;padding:20px}
+.header{background:#1a1a2e;padding:20px 30px;border-radius:12px;margin-bottom:20px;border:1px solid #2a2a4a;text-align:center}
+.header h1{font-size:1.4em;color:#f0c040}
+.header .total{font-size:2em;font-weight:bold;color:#4caf50;margin-top:10px}
+.header .label{font-size:.7em;color:#888;text-transform:uppercase;letter-spacing:1px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:#1a1a2e;border-radius:10px;padding:14px;border:1px solid #2a2a4a;text-align:center}
+.stat .label{font-size:.7em;color:#888;text-transform:uppercase;letter-spacing:1px}
+.stat .value{font-size:1.5em;font-weight:bold;margin:4px 0}
+.stat .sub{font-size:.72em;color:#888}
+.progress-wrap{margin-top:8px}
+.progress-bar{background:#2a2a4a;border-radius:8px;height:10px;overflow:hidden}
+.progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#4caf50,#f0c040)}
+.progress-text{font-size:.7em;color:#888;margin-top:4px}
+.pie-section{background:#1a1a2e;border-radius:12px;padding:20px;border:1px solid #2a2a4a;margin-bottom:20px;text-align:center}
+.pie-section h2{font-size:.9em;color:#f0c040;margin-bottom:16px}
+.pie-wrap{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+.pie{width:180px;height:180px;border-radius:50%;position:relative}
+.pie::after{content:'';position:absolute;top:35px;left:35px;width:110px;height:110px;border-radius:50%;background:#1a1a2e}
+.pie-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;text-align:center}
+.pie-center .pct{font-size:1.8em;font-weight:bold;color:#f0c040}
+.pie-center .sub{font-size:.6em;color:#888}
+.legend{display:flex;flex-direction:column;gap:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:.85em}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.chart-section{background:#1a1a2e;border-radius:12px;padding:20px;border:1px solid #2a2a4a;margin-bottom:20px}
+.chart-section h2{font-size:.9em;color:#f0c040;margin-bottom:16px;text-align:center}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;gap:6px;height:170px;border-bottom:1px solid #2a2a4a;padding:0 4px}
+.bcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1}
+.bpair{display:flex;align-items:flex-end;gap:3px;height:140px}
+.bar{width:16px;border-radius:4px 4px 0 0}
+.bar.c{background:#ff9800}.bar.e{background:#4caf50}.bar.f{background:#f0c040}
+.bval{font-size:.6em;color:#ccc;margin-bottom:3px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.blab{font-size:.62em;color:#888;margin-top:6px;text-align:center}
+.table-wrap{background:#1a1a2e;border-radius:12px;padding:20px;border:1px solid #2a2a4a;overflow-x:auto;margin-bottom:20px}
+.table-wrap h2{font-size:.9em;color:#f0c040;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.85em}
+th{text-align:left;padding:10px 8px;color:#888;border-bottom:1px solid #2a2a4a;font-size:.75em;text-transform:uppercase;letter-spacing:1px}
+td{padding:10px 8px;border-bottom:1px solid #1a1a1a}
+.deuda{color:#ff8a80}.abono{color:#4caf50}.interes{color:#ff9800}.oro{color:#f0c040}
+.note{font-size:.8em;color:#9fb0bf;line-height:1.5;margin-top:10px}
+.footer{text-align:center;margin-top:20px;color:#555;font-size:.7em}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">Estudio de facturación · Casa Lajas</div>
+  <h1>⚡ LUMA vs Powerwall</h1>
+  <div class="total">$8.00</div>
+  <div class="label">última factura · vence 25-nov-2026</div>
+  <div class="note" style="text-align:center">Cuenta de Anna Postnova · 3960486278 · Carr. 321 K1 H2, Bo. Santa Rosa Sec. Cristian, Lajas<br>Contador 15495125 · ID localidad 4416621423 · Depósito $150 · Medición neta (Sunrun $201.64/mes)</div>
+</div>
+
+<div class="summary">
+  <div class="stat"><div class="label">Sin placas sería</div><div class="value interes">$230.65</div><div class="sub">ciclo sep–oct 2026</div></div>
+  <div class="stat"><div class="label">Con placas (LUMA+Sunrun)</div><div class="value abono">$209.64</div><div class="sub">$21.01 a favor ese mes</div></div>
+  <div class="stat"><div class="label">Créditos medición neta</div><div class="value oro">$642.78</div><div class="sub">5 ciclos + ajuste año fiscal</div></div>
+  <div class="stat"><div class="label">Banco de kWh</div><div class="value">5 kWh</div><div class="sub">remanente al 23-oct</div></div>
+</div>
+
+<div class="pie-section">
+  <h2>¿DE DÓNDE VINO LA ENERGÍA DE LA CASA? · ciclo 23-sep → 23-oct</h2>
+  <div class="pie-wrap">
+    <div class="pie" style="background:conic-gradient(#4caf50 0% 45.1%, #ff9800 45.1% 100%)">
+      <div class="pie-center"><div class="pct">677.6</div><div class="sub">kWh consumidos</div></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4caf50"></span>Directo de las placas y la batería — 305.7 kWh (45.1%)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#ff9800"></span>De la red (LUMA) — 371.9 kWh (54.9%)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2a2a4a"></span>Producción total del mes: 696.8 kWh · Exportado: 379.3 kWh</div>
+    </div>
+  </div>
+  <div class="note">Sin placas, los 677.6 kWh completos vendrían de LUMA: 677.6 × $0.3286/kWh + $8 fijo ≈ <b class="interes">$230.65</b>. El contador de LUMA solo vio entrar 393 kWh — el resto nunca pasó por él.</div>
+</div>
+
+<div class="chart-section">
+  <h2>CONSUMO vs EXPORTADO POR CICLO (kWh)</h2>
+  <div class="bars">
+    <div class="bcol"><div class="bpair"><div class="bar c" style="height:93%"></div><div class="bar e" style="height:76%"></div></div><div class="blab">may–jun<br>470 / 383</div></div>
+    <div class="bcol"><div class="bpair"><div class="bar c" style="height:95%"></div><div class="bar e" style="height:76%"></div></div><div class="blab">jun–jul<br>481 / 381</div></div>
+    <div class="bcol"><div class="bpair"><div class="bar c" style="height:88%"></div><div class="bar e" style="height:100%"></div></div><div class="blab">jul–ago<br>444 / 504</div></div>
+    <div class="bcol"><div class="bpair"><div class="bar c" style="height:80%"></div><div class="bar e" style="height:69%"></div></div><div class="blab">ago–sep<br>403 / 346</div></div>
+    <div class="bcol"><div class="bpair"><div class="bar c" style="height:78%"></div><div class="bar e" style="height:78%"></div></div><div class="blab">sep–oct<br>393 / 395</div></div>
+  </div>
+  <div class="legend" style="flex-direction:row;justify-content:center;margin-top:12px">
+    <div class="legend-item"><span class="legend-dot" style="background:#ff9800"></span>Consumo (red)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#4caf50"></span>Exportado (placas)</div>
+  </div>
+</div>
+
+<div class="chart-section">
+  <h2>PRODUCCIÓN vs USO · AÑO 2026 (app solar)</h2>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="progress-text">Producción: 7,622 kWh</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" style="width:92.7%;background:#ff9800"></div></div>
+    <div class="progress-text">Uso: 7,066 kWh — la producción va al <b class="oro">107%</b> del uso (excedente de 556 kWh)</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <h2>🚫 SIN PLACAS, MES POR MES (contando Sunrun)</h2>
+  <table>
+    <tr><th>Periodo</th><th>Con placas</th><th>Sin placas</th><th>Diferencia</th></tr>
+    <tr><td>26-may → 24-jun-2026</td><td>$205.64</td><td>pendiente datos app</td><td>—</td></tr>
+    <tr><td>24-jun → 24-jul-2026</td><td>$190.72</td><td>pendiente datos app</td><td>—</td></tr>
+    <tr><td>24-jul → 25-ago-2026</td><td>$198.72</td><td>pendiente datos app</td><td>—</td></tr>
+    <tr><td>25-ago → 23-sep-2026</td><td>$206.72</td><td>pendiente datos app</td><td>—</td></tr>
+    <tr><td>23-sep → 23-oct-2026</td><td>$209.64</td><td class="interes"><b>$230.65</b></td><td class="abono"><b>$21.01 a favor de las placas</b></td></tr>
+  </table>
+  <div class="note">Faltan las vistas "Month → Usage" de la app (jun–sep) pa' cerrar los demás ciclos y fechar desde cuándo las placas empezaron a beneficiar.</div>
+</div>
+
+<div class="table-wrap">
+  <h2>🧾 FACTURAS VERIFICADAS — TODO CUADRA AL CENTAVO</h2>
+  <table>
+    <tr><th>Periodo</th><th>Consumo</th><th>Exportado</th><th>Banco kWh</th><th>Crédito medición neta</th><th>Total</th><th>Balance</th></tr>
+    <tr><td>26-may → 24-jun</td><td>470 kWh</td><td>383</td><td>673</td><td class="abono">−$124.54</td><td>$4.00</td><td>$4.00 · pagado</td></tr>
+    <tr><td>24-jun → 24-jul</td><td>481 kWh</td><td>381</td><td>0</td><td class="abono">−$105.05</td><td>$35.58</td><td>$10.92 CR · ajuste año fiscal −$50.50</td></tr>
+    <tr><td>24-jul → 25-ago</td><td>444 kWh</td><td>504</td><td>60</td><td class="abono">−$122.43</td><td>$8.00</td><td>$2.92 CR</td></tr>
+    <tr><td>25-ago → 23-sep</td><td>403 kWh</td><td>346</td><td>3</td><td class="abono">−$111.12</td><td>$8.00</td><td>$5.08 · pagado</td></tr>
+    <tr><td>23-sep → 23-oct</td><td>393 kWh</td><td>395</td><td>5</td><td class="abono">−$129.14</td><td>$8.00</td><td>$8.00 · vence 25-nov</td></tr>
+  </table>
+  <div class="note">Créditos de medición neta en 5 ciclos: <b class="oro">$592.28</b> + ajuste de Año Fiscal <b class="oro">$50.50</b> = <b class="oro">$642.78</b>. Sin placas, esos créditos no existen.</div>
+</div>
+
+<div class="table-wrap">
+  <h2>💲 TARIFAS</h2>
+  <table>
+    <tr><th>Concepto</th><th>Antes</th><th>Ahora</th></tr>
+    <tr><td>Cargo por cliente</td><td>$4.00/mes</td><td>$8.00/mes</td></tr>
+    <tr><td>Cargo por consumo</td><td>$0.04944/kWh</td><td>$0.08648/kWh</td></tr>
+    <tr><td>FCA (combustible)</td><td>$0.11407/kWh</td><td class="interes"><b>$0.173576/kWh (+52%)</b></td></tr>
+    <tr><td>PPCA (compra de energía)</td><td>$0.051748/kWh</td><td>$0.04509/kWh</td></tr>
+    <tr><td>Costo marginal real</td><td>—</td><td>≈ $0.3286/kWh</td></tr>
+  </table>
+  <div class="note">⚠️ La cláusula de combustible (FCA) se disparó 52% en la factura de oct-2026. Con medición neta en cero no dolió este mes; el expediente de reclamo está listo por si aparece una discrepancia. Cruce LUMA vs Powerwall del ciclo sep–oct: diferencia ~2% tras ajustar el día extra de lectura — <b class="abono">cuadra, sin base pa' reclamo</b>.</div>
+</div>
+
+<div class="footer">Preparado por Lotus 🪷 · Datos verificados de las facturas PDF y del Powerwall · 24-oct-2026</div>
+
+</body>
+</html>
